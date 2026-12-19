@@ -107,7 +107,7 @@ Runs 27 unit and integration tests offline (using mocked `fetch`, Supertest, and
 ## Screenshots & Demo
 
 - Add UI screenshots inside `docs/screenshots/` and embed them here (Discover, Overview, Timeline, Comparison, Replay, Saved Notes).
-- Demo video / live deployment link: `[Add link]`
+  
 
 ## AI Development Experience (Code0)
 
