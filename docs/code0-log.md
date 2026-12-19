@@ -18,3 +18,22 @@
   - Confirmed the 7-day `defaultHistorical` TTL is intentional for RaceStory's historical-only MVP (no live race-weekend data is served).
 - **Final outcome:** Verified the adapter request flow and test coverage. Kept `timeoutMs` and historical TTL design documented as known characteristics; noted `response.json()` timeout wrapping and `cacheKey` formatting as minor follow-up improvements if high-volume telemetry endpoints are enabled in Stage 11.
 - **Screenshot:** `docs/screenshots/code0-task1-openf1-trace-01.png`, `docs/screenshots/code0-task1-openf1-trace-02.png`
+
+
+## Task 2: Session Overview End-to-End Architecture Review
+- **Date:** 2026-12-19
+- **Mode / Settings:** CodeZero agent, OpenRouter (`auto (free)`), read-only analysis (no edits)
+- **Prompt:** Trace the end-to-end data flow for Session Overview from `client/src/features/races/SessionOverviewPage.jsx` through `client/src/lib/api.js`, `server/src/modules/sessions/`, and `openF1Client.js`. Check for any missing loading/empty/partial-data states or leaky layer imports. Do not edit any files.
+- **How Code0 helped:** CodeZero mapped the full React → Express → OpenF1 flow (`useQuery` → `apiGet` → `sessions.routes` → `sessions.controller` → `sessions.service` → `openF1Client`) and confirmed:
+  - Loading placeholders and error/retry states are properly implemented in `SessionOverviewPage.jsx`.
+  - `getSessionOverview()` benefits from the dual-layer cache (does not pass `skipCache: true`).
+  - Firing 4 parallel OpenF1 requests through a 2-concurrent limiter means simultaneous `429` retries can push latency upward under contention.
+  - A failed `sessions` request aborts the whole overview rather than returning partial results.
+- **Independent verification:**
+  - Verified all 4 Session Overview integration tests pass (`cd server && npm test` — invalid `sessionKey` 400, missing session 404, classification + `positionsGained` calculation with missing grid, and partial overview when `starting_grid` fails).
+  - Checked two claims from CodeZero manually against the code:
+    1. CodeZero flagged `sessions.service.js` as lacking dependency injection; inspecting `getSessionOverview(sessionKey, client = openF1Client)` confirmed the `client` parameter is already injectable for unit tests.
+    2. CodeZero warned `normalizeSession` assumes `driver_number`; inspecting `meetings.normalizer.js` confirmed it only maps session metadata fields with `?? null` guards.
+  - Confirmed throwing when `sessions` itself fails is intentional so the API never returns an unverified/empty session shell.
+- **Final outcome:** Verified the layered architecture, partial-failure handling, and UI states. Noted empty/zero-result copy refinement and parallel OpenF1 contention as minor polish items to keep in mind for Stage 13.
+- **Screenshot:** `docs/screenshots/code0-task2-overview-flow.png`
