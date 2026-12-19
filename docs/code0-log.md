@@ -49,4 +49,17 @@
   - Kept rolling-pace calculation over clean-lap sequences intentionally (pit-out laps should not skew race pace) and declined `is_pit_in_lap`/safety-car fields since OpenF1 `/laps` does not include them directly.
   - Checked `git diff` and re-ran `cd server && npm test` — all 18/18 tests passed.
 - **Final outcome:** Hardened `compareDriverLaps.js` against `NaN` window sizes, string boolean coercion, and `null` lap numbers without changing existing API behavior.
-- **Screenshot:** `docs/screenshots/code0-task3-lap-comparison-1.mp4`, `docs/screenshots/code0-task3-lap-comparison-2.mp4`
+- **Screenshot:** `https://github.com/Teja3993/RaceStory/releases/download/v1.0-demos/code0-task3-lap-comparison-1.mp4`, `https://github.com/Teja3993/RaceStory/releases/download/v1.0-demos/code0-task3-lap-comparison-2.mp4`
+
+
+
+## Task 4: Replay State Reconstruction & Binary Search Review
+- **Date:** 2026-12-19
+- **Mode / Settings:** CodeZero agent, OpenRouter (`auto (free)`), read-only review
+- **Prompt:** Review `replayState.js`, `mergeEventStreams.js`, `replay.service.js`, and `ReplayPage.jsx` for binary search edge cases, equal-timestamp handling, missing `startingGrid` fallback, and out-of-bounds seek clamping. Do not edit any files.
+- **How Code0 helped:** CodeZero traced both the client and server replay paths and identified a subtle metadata inconsistency: when a `position` sample exists with `position: null`, `buildReplayStateAt` falls back to `gridPosition` while still setting `source: 'position'`. It also confirmed equal-timestamp handling in `mergeEventStreams` (deterministic priority + stable sort), out-of-bounds clamping in `replay.service.js`, and safe `lastEventIdx === -1` slicing.
+- **Independent verification:**
+  - Verified all 3 `replayState` unit tests pass (`cd server && npm test`, 21/21 total) covering empty/before-start/exact/between/after-end binary search lookups, missing `startingGrid` fallback, and post-overtake standings updates.
+  - Confirmed `findLatestIndexAtOrBefore` returning the highest index on duplicate timestamps is intentional for "latest state at or before `targetMs`", and keeping scrubber `max={Math.max(startMs + 1, endMs)}` prevents a degenerate range slider when `startMs === endMs`.
+- **Final outcome:** Updated `source` calculation in `replayState.js` and `replayClock.js` to check `posSample?.position != null`, eliminating the misleading `'position'` source label when falling back to grid data.
+- **Screenshot:** `https://github.com/Teja3993/RaceStory/releases/download/v1.0-demos/code0-task4-replay-state.mp4`
