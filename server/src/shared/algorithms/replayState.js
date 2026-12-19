@@ -52,7 +52,7 @@ export function buildReplayStateAt({
     const gridPosition = gridMap.get(driver.driverNumber) ?? null;
 
     const position = posSample?.position ?? gridPosition ?? null;
-    const source = posSample ? 'position' : gridPosition !== null ? 'grid' : 'unknown';
+    const source = posSample?.position != null ? 'position' : gridPosition !== null ? 'grid' : 'unknown';
 
     return {
       driverNumber: driver.driverNumber,

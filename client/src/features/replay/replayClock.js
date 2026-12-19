@@ -53,7 +53,7 @@ export function buildReplayStateAt({
       positionsGained: gridPosition !== null && position !== null ? gridPosition - position : null,
       gapToLeader: intSample?.gapToLeader ?? null,
       interval: intSample?.interval ?? null,
-      source: posSample ? 'position' : gridPosition !== null ? 'grid' : 'unknown',
+      source: posSample?.position != null ? 'position' : gridPosition !== null ? 'grid' : 'unknown',
     };
   });
 
