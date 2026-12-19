@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, AlertCircle, Play, Pause, RotateCcw } from 'lucide-react';
 import { apiGet } from '../../lib/api.js';
 import { buildReplayStateAt, formatElapsed } from './replayClock.js';
@@ -16,9 +16,13 @@ function formatGapValue(row) {
 
 export function ReplayPage() {
   const { sessionKey } = useParams();
+  const [searchParams] = useSearchParams();
+  const initialAtParam = Number(searchParams.get('at'));
+  const hasInitialAt = Number.isFinite(initialAtParam) && initialAtParam > 0;
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(10);
-  const [cursorMs, setCursorMs] = useState(null);
+  const [cursorMs, setCursorMs] = useState(hasInitialAt ? initialAtParam : null);
 
   const replayQuery = useQuery({
     queryKey: ['session-replay', sessionKey],
@@ -31,7 +35,6 @@ export function ReplayPage() {
   const endMs = data?.timeRange?.endMs ?? 0;
   const effectiveMs = cursorMs ?? startMs;
 
-  // Deterministic playback loop advancing virtual clock by (delta * speed)
   useEffect(() => {
     if (!isPlaying || !data || endMs <= startMs) return undefined;
 
@@ -98,6 +101,8 @@ export function ReplayPage() {
     );
   }
 
+  const clampedEffective = Math.min(Math.max(effectiveMs, startMs), endMs);
+
   return (
     <main className="container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
@@ -122,7 +127,7 @@ export function ReplayPage() {
             className="btn btn-primary"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             onClick={() => {
-              if (effectiveMs >= endMs) setCursorMs(startMs);
+              if (clampedEffective >= endMs) setCursorMs(startMs);
               setIsPlaying((p) => !p);
             }}
             disabled={endMs <= startMs}
@@ -156,7 +161,7 @@ export function ReplayPage() {
           </select>
 
           <span className="muted tabular" style={{ marginLeft: 'auto' }}>
-            {formatElapsed(effectiveMs - startMs)} / {formatElapsed(endMs - startMs)}
+            {formatElapsed(clampedEffective - startMs)} / {formatElapsed(endMs - startMs)}
           </span>
         </div>
 
@@ -165,13 +170,13 @@ export function ReplayPage() {
           aria-label="Replay timeline scrubber"
           min={startMs}
           max={Math.max(startMs + 1, endMs)}
-          value={Math.min(Math.max(effectiveMs, startMs), Math.max(startMs + 1, endMs))}
+          value={clampedEffective}
           onChange={(e) => setCursorMs(Number(e.target.value))}
           style={{ width: '100%', accentColor: 'var(--accent)' }}
         />
 
         <div className="muted tabular" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: '0.8rem' }}>
-          <span>{new Date(effectiveMs).toLocaleTimeString()}</span>
+          <span>{new Date(clampedEffective).toLocaleTimeString()}</span>
           <span>{state?.activeEventCount ?? 0} events elapsed</span>
         </div>
       </section>

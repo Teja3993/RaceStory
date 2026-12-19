@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, AlertCircle, Flag, Wrench, Repeat, Layers } from 'lucide-react';
+import { ArrowLeft, AlertCircle, Flag, Wrench, Repeat, Layers, Sparkles, Play } from 'lucide-react';
 import { apiGet } from '../../lib/api.js';
 
 const FILTERS = [
@@ -22,6 +22,12 @@ function EventIcon({ type }) {
 export function TimelinePage() {
   const { sessionKey } = useParams();
   const [typeFilter, setTypeFilter] = useState('all');
+
+  const momentsQuery = useQuery({
+    queryKey: ['session-moments', sessionKey],
+    queryFn: () => apiGet(`/sessions/${sessionKey}/moments?limit=6`),
+    staleTime: 5 * 60 * 1000,
+  });
 
   const timelineQuery = useQuery({
     queryKey: ['session-timeline', sessionKey, typeFilter],
@@ -46,6 +52,53 @@ export function TimelinePage() {
       <p className="muted" style={{ margin: '0 0 18px' }}>
         Unified chronological stream of race control, pit stops, overtakes, and tyre stints.
       </p>
+
+      {momentsQuery.data && momentsQuery.data.moments.length > 0 && (
+        <section className="card" style={{ marginBottom: 22, borderColor: 'rgba(225, 6, 0, 0.4)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <Sparkles size={16} color="#e10600" />
+            <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Top Moments to Inspect</h2>
+            <span className="muted" style={{ fontSize: '0.8rem', marginLeft: 'auto' }}>
+              Heuristic ranking of {momentsQuery.data.totalEventsEvaluated} events
+            </span>
+          </div>
+
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
+            {momentsQuery.data.moments.map((m) => (
+              <article
+                key={m.id}
+                style={{
+                  background: 'var(--bg)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 8,
+                  padding: '12px 14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 6,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <strong style={{ fontSize: '0.92rem' }}>{m.title}</strong>
+                  <span className="badge badge-race tabular">Score {m.score}</span>
+                </div>
+                <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>{m.description}</p>
+                <div className="muted" style={{ fontSize: '0.76rem' }}>
+                  {m.reasons.join(' · ')}
+                </div>
+                <div style={{ marginTop: 'auto', paddingTop: 6 }}>
+                  <Link
+                    to={`/sessions/${sessionKey}/replay?at=${m.timestampMs}`}
+                    className="btn"
+                    style={{ padding: '6px 10px', fontSize: '0.8rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  >
+                    <Play size={12} /> Jump to replay
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="controls-row" style={{ marginTop: 0 }}>
         {FILTERS.map((f) => (
@@ -100,9 +153,18 @@ export function TimelinePage() {
                   <strong>{ev.title}</strong>
                   {ev.lapNumber !== null && <span className="badge badge-race tabular">Lap {ev.lapNumber}</span>}
                 </div>
-                <span className="muted tabular" style={{ fontSize: '0.82rem' }}>
-                  {new Date(ev.timestamp).toLocaleTimeString()}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span className="muted tabular" style={{ fontSize: '0.82rem' }}>
+                    {new Date(ev.timestamp).toLocaleTimeString()}
+                  </span>
+                  <Link
+                    to={`/sessions/${sessionKey}/replay?at=${ev.timestampMs}`}
+                    className="btn"
+                    style={{ padding: '4px 10px', fontSize: '0.78rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                  >
+                    <Play size={11} /> Jump
+                  </Link>
+                </div>
               </div>
               <p className="muted" style={{ margin: '6px 0 0' }}>{ev.description}</p>
             </article>
