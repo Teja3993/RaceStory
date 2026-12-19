@@ -87,6 +87,8 @@ export function SessionOverviewPage() {
       </Link>
 
       <header style={{ marginTop: 14, marginBottom: 20 }}>
+        
+
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <span className="badge badge-race">{session.sessionName}</span>
           {session.year && <span className="muted tabular">{session.year}</span>}
@@ -102,6 +104,12 @@ export function SessionOverviewPage() {
           {' · '}Session #{session.sessionKey}
         </p>
       </header>
+        <div style={{ display: 'flex', gap: 10, marginBottom: 20, flexWrap: 'wrap' }}>
+            <Link to={`/sessions/${session.sessionKey}/timeline`} className="btn btn-primary" style={{ textDecoration: 'none' }}>
+                Open Race Timeline
+            </Link>
+        </div>
+
 
       <section className="grid" style={{ marginBottom: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
         <div className="card">
