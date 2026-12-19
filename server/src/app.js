@@ -13,6 +13,7 @@ import meetingsRoutes from './modules/meetings/meetings.routes.js';
 import sessionsRoutes from './modules/sessions/sessions.routes.js';
 import timelineRoutes from './modules/timeline/timeline.routes.js';
 import comparisonRoutes from './modules/comparison/comparison.routes.js';
+import replayRoutes from './modules/replay/replay.routes.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -55,6 +56,7 @@ app.use('/api', meetingsRoutes);
 app.use('/api', sessionsRoutes);
 app.use('/api', timelineRoutes);
 app.use('/api', comparisonRoutes);
+app.use('/api', replayRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

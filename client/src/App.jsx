@@ -3,6 +3,7 @@ import { DiscoverPage } from './features/discover/DiscoverPage.jsx';
 import { SessionOverviewPage } from './features/races/SessionOverviewPage.jsx';
 import { TimelinePage } from './features/timeline/TimelinePage.jsx';
 import { ComparisonPage } from './features/comparison/ComparisonPage.jsx';
+import { ReplayPage } from './features/replay/ReplayPage.jsx';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/sessions/:sessionKey" element={<SessionOverviewPage />} />
         <Route path="/sessions/:sessionKey/timeline" element={<TimelinePage />} />
         <Route path="/sessions/:sessionKey/compare" element={<ComparisonPage />} />
+        <Route path="/sessions/:sessionKey/replay" element={<ReplayPage />} />
       </Routes>
     </>
   );
