@@ -2,6 +2,7 @@ import { Routes, Route, Link } from 'react-router-dom';
 import { DiscoverPage } from './features/discover/DiscoverPage.jsx';
 import { SessionOverviewPage } from './features/races/SessionOverviewPage.jsx';
 import { TimelinePage } from './features/timeline/TimelinePage.jsx';
+import { ComparisonPage } from './features/comparison/ComparisonPage.jsx';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/" element={<DiscoverPage />} />
         <Route path="/sessions/:sessionKey" element={<SessionOverviewPage />} />
         <Route path="/sessions/:sessionKey/timeline" element={<TimelinePage />} />
+        <Route path="/sessions/:sessionKey/compare" element={<ComparisonPage />} />
       </Routes>
     </>
   );
