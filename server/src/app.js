@@ -10,6 +10,7 @@ import { env } from './config/env.js';
 import { logger } from './config/logger.js';
 import healthRoutes from './modules/health/health.routes.js';
 import meetingsRoutes from './modules/meetings/meetings.routes.js';
+import sessionsRoutes from './modules/sessions/sessions.routes.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -49,6 +50,7 @@ app.use(
 
 app.use('/api', healthRoutes);
 app.use('/api', meetingsRoutes);
+app.use('/api', sessionsRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

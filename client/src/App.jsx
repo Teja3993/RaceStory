@@ -1,16 +1,6 @@
-import { Routes, Route, Link, useParams } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 import { DiscoverPage } from './features/discover/DiscoverPage.jsx';
-
-function SessionPlaceholder() {
-  const { sessionKey } = useParams();
-  return (
-    <main className="container">
-      <Link to="/" className="muted">← Back to Discover</Link>
-      <h1 style={{ marginTop: 12 }}>Session #{sessionKey}</h1>
-      <p className="muted">Overview & classification arrives in Stage 7.</p>
-    </main>
-  );
-}
+import { SessionOverviewPage } from './features/races/SessionOverviewPage.jsx';
 
 export default function App() {
   return (
@@ -23,7 +13,7 @@ export default function App() {
       </header>
       <Routes>
         <Route path="/" element={<DiscoverPage />} />
-        <Route path="/sessions/:sessionKey" element={<SessionPlaceholder />} />
+        <Route path="/sessions/:sessionKey" element={<SessionOverviewPage />} />
       </Routes>
     </>
   );
