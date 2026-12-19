@@ -4,6 +4,7 @@ import { SessionOverviewPage } from './features/races/SessionOverviewPage.jsx';
 import { TimelinePage } from './features/timeline/TimelinePage.jsx';
 import { ComparisonPage } from './features/comparison/ComparisonPage.jsx';
 import { ReplayPage } from './features/replay/ReplayPage.jsx';
+import { AnalysesPage } from './features/analyses/AnalysesPage.jsx';
 
 export default function App() {
   return (
@@ -12,10 +13,14 @@ export default function App() {
         <Link to="/" className="brand">
           Race<span>Story</span>
         </Link>
-        <span className="muted">Independent OpenF1 Explorer</span>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <Link to="/" className="muted" style={{ textDecoration: 'none' }}>Discover</Link>
+          <Link to="/analyses" className="muted" style={{ textDecoration: 'none' }}>Saved Notes</Link>
+        </nav>
       </header>
       <Routes>
         <Route path="/" element={<DiscoverPage />} />
+        <Route path="/analyses" element={<AnalysesPage />} />
         <Route path="/sessions/:sessionKey" element={<SessionOverviewPage />} />
         <Route path="/sessions/:sessionKey/timeline" element={<TimelinePage />} />
         <Route path="/sessions/:sessionKey/compare" element={<ComparisonPage />} />
