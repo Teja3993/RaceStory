@@ -104,7 +104,10 @@ export function SessionOverviewPage() {
       </header>
 
       <div style={{ display: 'flex', gap: 10, marginBottom: 20, flexWrap: 'wrap' }}>
-        <Link to={`/sessions/${session.sessionKey}/timeline`} className="btn btn-primary" style={{ textDecoration: 'none' }}>
+        <Link to={`/sessions/${session.sessionKey}/replay`} className="btn btn-primary" style={{ textDecoration: 'none' }}>
+          Open Replay
+        </Link>
+        <Link to={`/sessions/${session.sessionKey}/timeline`} className="btn" style={{ textDecoration: 'none' }}>
           Open Race Timeline
         </Link>
         <Link to={`/sessions/${session.sessionKey}/compare`} className="btn" style={{ textDecoration: 'none' }}>
