@@ -6,7 +6,7 @@ export function normalizeLap(raw) {
   const s1 = typeof raw.duration_sector_1 === 'number' && raw.duration_sector_1 > 0 ? raw.duration_sector_1 : null;
   const s2 = typeof raw.duration_sector_2 === 'number' && raw.duration_sector_2 > 0 ? raw.duration_sector_2 : null;
   const s3 = typeof raw.duration_sector_3 === 'number' && raw.duration_sector_3 > 0 ? raw.duration_sector_3 : null;
-  const isPitOutLap = Boolean(raw.is_pit_out_lap);
+  const isPitOutLap = raw.is_pit_out_lap === true || raw.is_pit_out_lap === 'true';
 
   let excludedReason = null;
   if (duration === null) {
@@ -38,9 +38,9 @@ export function normalizeLap(raw) {
  * Computes a trailing rolling average over clean laps only using a sliding sum.
  */
 export function calculateRollingLapPace(laps = [], windowSize = 3) {
-  const safeWindow = Math.max(1, Math.floor(windowSize));
+  const safeWindow = Number.isFinite(windowSize) ? Math.max(1, Math.floor(windowSize)) : 3;
   const cleanLaps = laps
-    .filter((l) => l && l.isClean && Number.isFinite(l.lapDuration))
+    .filter((l) => l && l.isClean && Number.isFinite(l.lapDuration) && l.lapNumber !== null)
     .sort((a, b) => (a.lapNumber ?? 0) - (b.lapNumber ?? 0));
 
   const rolling = [];

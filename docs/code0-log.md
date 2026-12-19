@@ -37,3 +37,16 @@
   - Confirmed throwing when `sessions` itself fails is intentional so the API never returns an unverified/empty session shell.
 - **Final outcome:** Verified the layered architecture, partial-failure handling, and UI states. Noted empty/zero-result copy refinement and parallel OpenF1 contention as minor polish items to keep in mind for Stage 13.
 - **Screenshot:** `docs/screenshots/code0-task2-overview-flow.png`
+
+
+## Task 3: Lap Comparison Algorithm Review & Defensive Fixes
+- **Date:** 2026-12-19
+- **Mode / Settings:** CodeZero agent, OpenRouter (`auto (free)`), read-only review followed by targeted edit
+- **Prompt:** Review `compareDriverLaps.js` and `comparison.service.js` for lap normalization, exclusion rules, rolling pace sliding-window calculation, and unequal lap alignment; then apply 3 targeted defensive fixes to `compareDriverLaps.js`.
+- **How Code0 helped:** CodeZero caught three subtle edge cases in the pure algorithm: `windowSize: NaN` turning the rolling average into a cumulative average, `Boolean('false')` evaluating to `true` on `is_pit_out_lap`, and `lapNumber: null` sorting as lap `0` in `calculateRollingLapPace`. It then applied those 3 minimal edits cleanly.
+- **Independent verification:**
+  - Verified against `comparison.controller.js` that `rollingWindow` from the HTTP API is already guarded by Zod (`min(1).max(10).default(3)`), so no redundant check was needed in `comparison.service.js`.
+  - Kept rolling-pace calculation over clean-lap sequences intentionally (pit-out laps should not skew race pace) and declined `is_pit_in_lap`/safety-car fields since OpenF1 `/laps` does not include them directly.
+  - Checked `git diff` and re-ran `cd server && npm test` — all 18/18 tests passed.
+- **Final outcome:** Hardened `compareDriverLaps.js` against `NaN` window sizes, string boolean coercion, and `null` lap numbers without changing existing API behavior.
+- **Screenshot:** `docs/screenshots/code0-task3-lap-comparison-1.mp4`, `docs/screenshots/code0-task3-lap-comparison-2.mp4`
