@@ -9,6 +9,7 @@ const envSchema = z.object({
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
   MONGODB_URI: z.string().optional().default(''),
   OPENF1_BASE_URL: z.string().url().default('https://api.openf1.org/v1'),
+  JWT_SECRET: z.string().min(16).default('racestory-dev-secret-change-in-production'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
