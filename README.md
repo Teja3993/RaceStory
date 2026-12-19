@@ -104,9 +104,9 @@ Runs 27 unit and integration tests offline (using mocked `fetch`, Supertest, and
 - Some older or future sessions may have partial data (e.g., missing `starting_grid`, `intervals`, or `session_result`); RaceStory surfaces availability flags instead of fabricating values.
 - Lap-pace rolling average operates over each driver's clean-lap sequence so pit-out laps do not skew pace.
 
-## Screenshots & Demo
+## Screenshots 
 
-- Add UI screenshots inside `docs/screenshots/` and embed them here (Discover, Overview, Timeline, Comparison, Replay, Saved Notes).
+- Add UI screenshots inside `docs/screenshots/` and embed them here (Discover, Overview, Timeline, Comparison, Replay).
   
 
 ## AI Development Experience (Code0)
