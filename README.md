@@ -9,7 +9,7 @@ An independent Formula 1 historical race explorer and telemetry analysis platfor
 - **Race Story Timeline:** Unified chronological feed merging `race_control`, `pit`, `overtakes`, and `stints` via a pure **Min-Heap K-way merge** (O(N log K)) with type filters.
 - **Top Moments to Inspect:** Heuristic scoring ranked by a bounded **Top-K Min-Heap** (O(N log K)) with transparent reason labels and one-click **Jump to replay**.
 - **Driver Pace Comparison:** Side-by-side lap-by-lap pace chart (Recharts) with a sliding-window rolling average over clean laps only (excluding null durations, pit-out laps, and incomplete sectors).
-- **Deterministic Race Replay Timing Tower:** Scrub to any millisecond of a race using **binary search** (O(D \log M)), control playback speed (1x–60x), and inspect live-reconstructed standings alongside recent events.
+- **Deterministic Race Replay Timing Tower:** Scrub to any millisecond of a race using **binary search** (O(D log M)), control playback speed (1x–60x), and inspect live-reconstructed standings alongside recent events.
 - **Auth & Saved Analyses:** JWT authentication stored in `HttpOnly` cookies (`register`, `login`, `logout`, `me`) with strictly owner-scoped CRUD for personal race notes in MongoDB.
 
 ## Technologies Used
